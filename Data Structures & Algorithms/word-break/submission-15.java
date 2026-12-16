@@ -1,0 +1,22 @@
+class Solution {
+    public boolean wordBreak(String s, List<String> wordDict) {
+        boolean[] dp = new boolean[s.length()];
+
+        for(int i=s.length()-1;i>=0;i--){
+            for(String word: wordDict){
+                if(s.startsWith(word, i)
+                    && (i + word.length() == s.length()
+                    || (
+                        i + word.length() < s.length()
+                        && dp[i+word.length()] 
+                    ))){
+                        dp[i] = true;
+                        break;
+                }
+            }
+        }
+
+        return dp[0];
+        
+    }
+}
